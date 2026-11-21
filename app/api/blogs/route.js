@@ -77,34 +77,43 @@ export async function POST(req) {
         if (!title || !description || !category || !author || !image || !authorImg) {
             return NextResponse.json({ success: false, message: "Missing Details" })
         }
+
         console.log(image)
         console.log(authorImg)
         const timeStamp = Date.now()
-        const path = `./public/${timeStamp}_${image.name}`
-        const imageByteData = await image.arrayBuffer()
-        const buffer = await Buffer.from(imageByteData)
-        await fs.writeFileSync(path || `/${timeStamp}_${image.name}`, buffer)
-
-        //  const authorImgpath=`./public/${authorImg.name}`
-        //  const authorImgByteData=await authorImg.arrayBuffer()
-        //  const authorImgbuffer=await Buffer.from(authorImgByteData)
-        //  await fs.writeFileSync(authorImgpath,authorImgbuffer)
-
-
-
+        // const path = `./public/${timeStamp}_${image.name}`
+        const primaryPath = `./public/${timeStamp}_${image.name}`;
+        // const primaryPath = `./${timeStamp}_${image.name}`;
+        // Check if file exists at primary path, if not, try secondary path
+         const imageByteData = await image.arrayBuffer()
+                        const buffer = await Buffer.from(imageByteData)
+                        fs.wr
+                        await fs.writeFileSync(primaryPath, buffer)
+        // fs.access('./', fs.constants.F_OK, async(err) => {
+        //     if (err) {
+        //         // If primary path doesn't exist, try secondary path
+        //         fs.access('./public', fs.constants.F_OK, async(err) => {
+        //             if (err) {
+        //                 console.error('File does not exist at either location');
+        //             } else {
+        //                 const imageByteData = await image.arrayBuffer()
+        //                 const buffer = await Buffer.from(imageByteData)
+        //                 await fs.writeFileSync(secondaryPath, buffer)
+                
+        //             }
+        //         });
+        //     } else {
+        //         const imageByteData = await image.arrayBuffer()
+        //                 const buffer = await Buffer.from(imageByteData)
+        //                 await fs.writeFileSync(primaryPath, buffer)
+        //     }
+        // });
+        // const imageByteData = await image.arrayBuffer()
+        // const buffer = await Buffer.from(imageByteData)
+        // await fs.writeFileSync(path || `/${timeStamp}_${image.name}`, buffer)
 
         const imageUrl = `/${timeStamp}_${image.name}`
         console.log(imageUrl)
-
-        //uploading image to cloudinary
-
-        //  const imageUpload= await cloudinary.uploader.upload(image.name,{resource_type:'image'})
-        //  const imageUrl=await imageUpload.secure_url
-        // console.log(imageUrl)
-
-        // const authImgUpload= await cloudinary.uploader.upload(authorImg.name,{resource_type:'image'})
-        // const authImgUrl=await authImgUpload.secure_url
-        // console.log(authImgUrl)
 
 
         await blogModel.create({
